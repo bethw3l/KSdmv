@@ -1,0 +1,1398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KS Drive — Kansas DMV Practice</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0c10;
+    --surface: #12151c;
+    --surface2: #1a1f2b;
+    --border: #242938;
+    --accent: #f5c518;
+    --accent2: #e8452a;
+    --accent3: #3b9eff;
+    --green: #22c55e;
+    --red: #ef4444;
+    --text: #e8eaf0;
+    --muted: #6b7280;
+    --sign-yellow: #f5c518;
+    --sign-red: #c0392b;
+    --sign-green: #1a6b3a;
+    --sign-blue: #1a4b8c;
+    --sign-orange: #e67e22;
+    --sign-brown: #5d4037;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* HEADER */
+  header {
+    background: var(--surface);
+    border-bottom: 2px solid var(--accent);
+    padding: 0 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 64px;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+  }
+
+  .logo {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    letter-spacing: 3px;
+    color: var(--accent);
+    text-shadow: 0 0 20px rgba(245,197,24,0.4);
+  }
+
+  .logo span { color: var(--accent2); }
+
+  .cheat-btn {
+    background: linear-gradient(135deg, var(--accent2), #ff6b47);
+    color: white;
+    border: none;
+    padding: 8px 20px;
+    border-radius: 6px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1rem;
+    letter-spacing: 2px;
+    cursor: pointer;
+    animation: pulse 2s infinite;
+    transition: transform 0.2s;
+  }
+  .cheat-btn:hover { transform: scale(1.05); }
+
+  @keyframes pulse {
+    0%,100% { box-shadow: 0 0 0 0 rgba(232,69,42,0.4); }
+    50% { box-shadow: 0 0 0 8px rgba(232,69,42,0); }
+  }
+
+  /* NAV */
+  nav {
+    background: var(--surface2);
+    border-bottom: 1px solid var(--border);
+    padding: 0 2rem;
+    display: flex;
+    gap: 0;
+    overflow-x: auto;
+  }
+
+  .nav-tab {
+    padding: 14px 22px;
+    font-weight: 500;
+    font-size: 0.9rem;
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    color: var(--muted);
+    transition: all 0.2s;
+    white-space: nowrap;
+    background: none;
+    border-top: none;
+    border-left: none;
+    border-right: none;
+  }
+  .nav-tab:hover { color: var(--text); }
+  .nav-tab.active { color: var(--accent); border-bottom-color: var(--accent); }
+
+  /* MAIN */
+  .container { max-width: 1100px; margin: 0 auto; padding: 2rem; }
+
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* HERO */
+  .hero {
+    text-align: center;
+    padding: 3rem 1rem;
+    position: relative;
+  }
+
+  .hero h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3rem, 8vw, 6rem);
+    letter-spacing: 4px;
+    line-height: 1;
+    color: var(--accent);
+    text-shadow: 0 0 40px rgba(245,197,24,0.3);
+  }
+
+  .hero p {
+    color: var(--muted);
+    font-size: 1.1rem;
+    margin: 1rem 0 2rem;
+  }
+
+  .stats-row {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    flex-wrap: wrap;
+    margin: 2rem 0;
+  }
+
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem 2rem;
+    text-align: center;
+    min-width: 140px;
+  }
+
+  .stat-num {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.5rem;
+    color: var(--accent);
+  }
+
+  .stat-label { font-size: 0.8rem; color: var(--muted); margin-top: 4px; }
+
+  .start-btns {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    margin-top: 2rem;
+  }
+
+  .btn {
+    padding: 14px 32px;
+    border-radius: 8px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.1rem;
+    letter-spacing: 2px;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #000;
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(245,197,24,0.3); }
+
+  .btn-secondary {
+    background: transparent;
+    color: var(--text);
+    border: 2px solid var(--border);
+  }
+  .btn-secondary:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* NOTES SECTION */
+  .notes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 1.5rem;
+  }
+
+  .note-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    overflow: hidden;
+    transition: border-color 0.2s;
+  }
+  .note-card:hover { border-color: var(--accent); }
+
+  .note-header {
+    padding: 1rem 1.5rem;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.2rem;
+    letter-spacing: 2px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .note-body { padding: 1.5rem; }
+
+  .note-body ul { list-style: none; }
+  .note-body ul li {
+    padding: 6px 0;
+    font-size: 0.92rem;
+    color: var(--text);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    gap: 8px;
+  }
+  .note-body ul li:last-child { border-bottom: none; }
+  .note-body ul li::before { content: '▸'; color: var(--accent); flex-shrink: 0; }
+
+  .tag {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 4px;
+    font-size: 0.72rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 600;
+    margin-left: auto;
+    flex-shrink: 0;
+  }
+
+  .tag-red { background: rgba(232,69,42,0.2); color: var(--accent2); }
+  .tag-yellow { background: rgba(245,197,24,0.2); color: var(--accent); }
+  .tag-green { background: rgba(34,197,94,0.15); color: var(--green); }
+
+  /* SIGNS SECTION */
+  .signs-filter {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-bottom: 2rem;
+  }
+
+  .filter-btn {
+    padding: 6px 16px;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--muted);
+    transition: all 0.2s;
+  }
+  .filter-btn:hover, .filter-btn.active { border-color: var(--accent); color: var(--accent); background: rgba(245,197,24,0.05); }
+
+  .signs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 1rem;
+  }
+
+  .sign-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 1.5rem 1rem;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+  }
+  .sign-card:hover { transform: translateY(-3px); border-color: var(--accent); }
+
+  .sign-visual {
+    width: 80px;
+    height: 80px;
+    margin: 0 auto 10px;
+  }
+
+  .sign-name {
+    font-size: 0.78rem;
+    font-weight: 600;
+    color: var(--text);
+    margin-bottom: 4px;
+  }
+
+  .sign-cat {
+    font-size: 0.7rem;
+    color: var(--muted);
+    font-family: 'JetBrains Mono', monospace;
+  }
+
+  /* SVG Signs */
+  .sign-stop { display: flex; align-items: center; justify-content: center; }
+
+  /* QUIZ SECTION */
+  .quiz-container { max-width: 680px; margin: 0 auto; }
+
+  .quiz-meta {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    padding: 12px 20px;
+    background: var(--surface);
+    border-radius: 10px;
+    border: 1px solid var(--border);
+  }
+
+  .quiz-progress {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.9rem;
+    color: var(--accent);
+  }
+
+  .quiz-score {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.85rem;
+    color: var(--muted);
+  }
+
+  .progress-bar {
+    width: 100%;
+    height: 4px;
+    background: var(--border);
+    border-radius: 2px;
+    margin-bottom: 2rem;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: var(--accent);
+    border-radius: 2px;
+    transition: width 0.4s ease;
+  }
+
+  .question-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .q-category {
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.72rem;
+    color: var(--accent);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 1rem;
+  }
+
+  .q-text {
+    font-size: 1.15rem;
+    font-weight: 500;
+    line-height: 1.6;
+    margin-bottom: 1.5rem;
+  }
+
+  .q-sign-display {
+    margin: 1rem auto;
+    display: flex;
+    justify-content: center;
+  }
+
+  .answers {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .answer-btn {
+    padding: 14px 20px;
+    border-radius: 10px;
+    border: 2px solid var(--border);
+    background: var(--surface2);
+    color: var(--text);
+    text-align: left;
+    cursor: pointer;
+    font-size: 0.95rem;
+    transition: all 0.15s;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .answer-btn:hover:not(:disabled) { border-color: var(--accent); background: rgba(245,197,24,0.05); }
+  .answer-btn.correct { border-color: var(--green); background: rgba(34,197,94,0.1); color: var(--green); }
+  .answer-btn.wrong { border-color: var(--red); background: rgba(239,68,68,0.1); color: var(--red); }
+  .answer-btn:disabled { cursor: default; }
+
+  .answer-letter {
+    width: 28px;
+    height: 28px;
+    border-radius: 6px;
+    background: var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.8rem;
+    font-weight: 600;
+    flex-shrink: 0;
+  }
+
+  .explanation {
+    margin-top: 1rem;
+    padding: 14px 18px;
+    background: rgba(59,158,255,0.08);
+    border-left: 3px solid var(--accent3);
+    border-radius: 0 8px 8px 0;
+    font-size: 0.9rem;
+    color: var(--text);
+    line-height: 1.6;
+    display: none;
+  }
+
+  .next-btn {
+    width: 100%;
+    margin-top: 1.5rem;
+    padding: 16px;
+    background: var(--accent);
+    color: #000;
+    border: none;
+    border-radius: 10px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.2rem;
+    letter-spacing: 3px;
+    cursor: pointer;
+    display: none;
+    transition: all 0.2s;
+  }
+  .next-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(245,197,24,0.3); }
+
+  .quiz-result {
+    text-align: center;
+    padding: 3rem 2rem;
+    background: var(--surface);
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    display: none;
+  }
+
+  .result-score {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 5rem;
+    line-height: 1;
+  }
+
+  .result-label {
+    font-size: 1.1rem;
+    color: var(--muted);
+    margin-bottom: 2rem;
+  }
+
+  /* CHEAT SHEET MODAL */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.85);
+    z-index: 1000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+  }
+  .modal-overlay.open { display: flex; }
+
+  .modal {
+    background: var(--surface);
+    border: 2px solid var(--accent2);
+    border-radius: 16px;
+    max-width: 700px;
+    width: 100%;
+    max-height: 85vh;
+    overflow-y: auto;
+    padding: 2rem;
+    position: relative;
+  }
+
+  .modal-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2rem;
+    letter-spacing: 3px;
+    color: var(--accent2);
+    margin-bottom: 1.5rem;
+  }
+
+  .cheat-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+  }
+
+  @media (max-width: 480px) { .cheat-grid { grid-template-columns: 1fr; } }
+
+  .cheat-item {
+    background: var(--surface2);
+    border-radius: 10px;
+    padding: 1rem;
+    border-left: 3px solid var(--accent);
+  }
+
+  .cheat-item h4 {
+    font-family: 'Bebas Neue', sans-serif;
+    letter-spacing: 1px;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+
+  .cheat-item p, .cheat-item li {
+    font-size: 0.85rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  .close-modal {
+    position: absolute;
+    top: 1rem;
+    right: 1rem;
+    background: var(--border);
+    border: none;
+    color: var(--text);
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* Section headings */
+  .section-title {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 2.2rem;
+    letter-spacing: 3px;
+    color: var(--accent);
+    margin-bottom: 0.5rem;
+  }
+
+  .section-sub {
+    color: var(--muted);
+    margin-bottom: 2rem;
+    font-size: 0.95rem;
+  }
+
+  /* Category headers */
+  .cat-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 2rem 0 1rem;
+  }
+  .cat-dot {
+    width: 12px; height: 12px;
+    border-radius: 50%;
+  }
+  .cat-label {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.1rem;
+    letter-spacing: 2px;
+  }
+
+  /* Quiz selector */
+  .quiz-selector {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .quiz-mode-card {
+    background: var(--surface);
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: center;
+  }
+  .quiz-mode-card:hover, .quiz-mode-card.selected { border-color: var(--accent); background: rgba(245,197,24,0.05); }
+  .quiz-mode-card .icon { font-size: 2rem; margin-bottom: 8px; }
+  .quiz-mode-card h3 { font-size: 1rem; font-weight: 600; margin-bottom: 4px; }
+  .quiz-mode-card p { font-size: 0.8rem; color: var(--muted); }
+
+  .start-quiz-btn {
+    width: 100%;
+    padding: 16px;
+    background: var(--accent);
+    color: #000;
+    border: none;
+    border-radius: 10px;
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.3rem;
+    letter-spacing: 3px;
+    cursor: pointer;
+    margin-bottom: 2rem;
+    transition: all 0.2s;
+  }
+  .start-quiz-btn:hover { transform: translateY(-2px); box-shadow: 0 8px 25px rgba(245,197,24,0.3); }
+
+  /* Scrollbar */
+  ::-webkit-scrollbar { width: 6px; height: 6px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 3px; }
+
+  .ks-badge {
+    background: linear-gradient(135deg, #003087, #c8102e);
+    color: white;
+    padding: 4px 10px;
+    border-radius: 4px;
+    font-size: 0.75rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 600;
+  }
+
+  /* Sign modal */
+  .sign-modal {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.85);
+    z-index: 1000;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+  }
+  .sign-modal.open { display: flex; }
+  .sign-modal-content {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2rem;
+    max-width: 400px;
+    width: 100%;
+    text-align: center;
+  }
+  .sign-modal-content h2 { font-size: 1.4rem; font-weight: 600; margin: 1rem 0 0.5rem; }
+  .sign-modal-content p { color: var(--muted); font-size: 0.95rem; line-height: 1.6; }
+  .sign-modal-content .sign-visual { width: 120px; height: 120px; }
+
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">KS<span>Drive</span></div>
+  <div style="display:flex;align-items:center;gap:12px;">
+    <span class="ks-badge">KANSAS DMV</span>
+    <button class="cheat-btn" onclick="openCheat()">🔑 CHEAT SHEET</button>
+  </div>
+</header>
+
+<nav>
+  <button class="nav-tab active" onclick="showSection('home', this)">🏠 Home</button>
+  <button class="nav-tab" onclick="showSection('notes', this)">📚 Study Notes</button>
+  <button class="nav-tab" onclick="showSection('signs', this)">🚦 Road Signs</button>
+  <button class="nav-tab" onclick="showSection('quiz', this)">✏️ Practice Quiz</button>
+</nav>
+
+<!-- HOME -->
+<div id="home" class="section active">
+  <div class="container">
+    <div class="hero">
+      <div style="font-family:'JetBrains Mono',monospace;font-size:0.8rem;color:var(--muted);letter-spacing:3px;margin-bottom:1rem;">KANSAS DRIVER'S LICENSE</div>
+      <h1>PASS YOUR<br>DMV TEST</h1>
+      <p>Everything you need to know — signs, rules, limits, and practice questions.</p>
+      <div class="stats-row">
+        <div class="stat-card">
+          <div class="stat-num">60+</div>
+          <div class="stat-label">Practice Questions</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">80+</div>
+          <div class="stat-label">Road Signs</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">7</div>
+          <div class="stat-label">Study Topics</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num">25</div>
+          <div class="stat-label">KS Test Questions</div>
+        </div>
+      </div>
+      <div class="start-btns">
+        <button class="btn btn-primary" onclick="showSection('quiz', document.querySelectorAll('.nav-tab')[3])">START PRACTICE TEST</button>
+        <button class="btn btn-secondary" onclick="showSection('signs', document.querySelectorAll('.nav-tab')[2])">STUDY SIGNS</button>
+        <button class="btn btn-secondary" onclick="openCheat()">🔑 CHEAT SHEET</button>
+      </div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem;margin-top:1rem;">
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.5rem;border-left:3px solid var(--accent);">
+        <div style="font-family:'Bebas Neue',sans-serif;letter-spacing:2px;color:var(--accent);font-size:1.1rem;margin-bottom:8px;">📋 KANSAS TEST FACTS</div>
+        <ul style="list-style:none;">
+          <li style="padding:5px 0;font-size:0.9rem;color:var(--muted);">• 25 multiple-choice questions</li>
+          <li style="padding:5px 0;font-size:0.9rem;color:var(--muted);">• Must score 80% to pass (20/25)</li>
+          <li style="padding:5px 0;font-size:0.9rem;color:var(--muted);">• Based on Kansas Driver's Handbook</li>
+          <li style="padding:5px 0;font-size:0.9rem;color:var(--muted);">• Vision test also required</li>
+          <li style="padding:5px 0;font-size:0.9rem;color:var(--muted);">• Must be 16+ (or 14+ with permit)</li>
+        </ul>
+      </div>
+      <div style="background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:1.5rem;border-left:3px solid var(--accent2);">
+        <div style="font-family:'Bebas Neue',sans-serif;letter-spacing:2px;color:var(--accent2);font-size:1.1rem;margin-bottom:8px;">🎯 MOST TESTED TOPICS</div>
+        <ul style="list-style:none;">
+          <li style="padding:5px 0;font-size:0.9rem;color:var(--muted);">• Speed limits & following distance</li>
+          <li style="padding:5px 0;font-size:0.9rem;color:var(--muted);">• Right-of-way rules</li>
+          <li style="padding:5px 0;font-size:0.9rem;color:var(--muted);">• Road sign meanings & colors</li>
+          <li style="padding:5px 0;font-size:0.9rem;color:var(--muted);">• DUI / alcohol limits (.08%)</li>
+          <li style="padding:5px 0;font-size:0.9rem;color:var(--muted);">• Lane changes & passing rules</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- STUDY NOTES -->
+<div id="notes" class="section">
+  <div class="container">
+    <div class="section-title">STUDY NOTES</div>
+    <div class="section-sub">Complete summary of everything on the Kansas DMV test</div>
+
+    <div class="notes-grid">
+
+      <!-- Speed Limits -->
+      <div class="note-card">
+        <div class="note-header" style="color:var(--accent2);">🚗 SPEED LIMITS</div>
+        <div class="note-body">
+          <ul>
+            <li>Interstate / limited access highways <span class="tag tag-red">75 MPH</span></li>
+            <li>State highways (outside cities) <span class="tag tag-red">65 MPH</span></li>
+            <li>Urban/city freeways <span class="tag tag-yellow">55 MPH</span></li>
+            <li>Business or residential districts <span class="tag tag-yellow">30 MPH</span></li>
+            <li>School zones (when children present) <span class="tag tag-green">20 MPH</span></li>
+            <li>Alley or unpaved roads <span class="tag tag-green">15 MPH</span></li>
+            <li>Speed limits are MAXIMUM — slow down in bad conditions</li>
+            <li>Advisory speed signs (yellow) = recommended, not mandatory</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Following Distance -->
+      <div class="note-card">
+        <div class="note-header" style="color:var(--accent3);">📏 FOLLOWING DISTANCE</div>
+        <div class="note-body">
+          <ul>
+            <li>2-second rule minimum in normal conditions</li>
+            <li>4+ seconds in rain, fog, or night</li>
+            <li>Double distance for large trucks & motorcycles</li>
+            <li>Count from when car ahead passes a fixed point</li>
+            <li>Must maintain clear view of road ahead</li>
+            <li>Kansas law: no tailgating (unsafe following)</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Right of Way -->
+      <div class="note-card">
+        <div class="note-header" style="color:var(--green);">✋ RIGHT OF WAY</div>
+        <div class="note-body">
+          <ul>
+            <li>Emergency vehicles: ALWAYS yield, pull right</li>
+            <li>4-way stop: first to arrive goes first</li>
+            <li>4-way stop tie: yield to driver on RIGHT</li>
+            <li>T-intersection: through road has right of way</li>
+            <li>Roundabout: yield to vehicles already inside</li>
+            <li>Left turn: yield to oncoming and pedestrians</li>
+            <li>Pedestrians in marked crosswalk: always yield</li>
+            <li>Funeral processions: yield (but not emergency vehicles)</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Alcohol / DUI -->
+      <div class="note-card">
+        <div class="note-header" style="color:var(--accent2);">🍺 DUI & ALCOHOL LAWS</div>
+        <div class="note-body">
+          <ul>
+            <li>Legal BAC limit (21+): <span class="tag tag-red">0.08%</span></li>
+            <li>Commercial drivers: <span class="tag tag-red">0.04% BAC</span></li>
+            <li>Under 21 (zero tolerance): <span class="tag tag-red">0.02% BAC</span></li>
+            <li>Kansas is implied consent state (must take BAC test)</li>
+            <li>Refusing BAC test = automatic 1-year license suspension</li>
+            <li>First DUI: up to 6-month license suspension</li>
+            <li>Open container in vehicle = illegal for everyone</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Passing Rules -->
+      <div class="note-card">
+        <div class="note-header" style="color:var(--accent);">↔️ PASSING & LANE RULES</div>
+        <div class="note-body">
+          <ul>
+            <li>Pass on LEFT only (unless directed otherwise)</li>
+            <li>Solid yellow center line = NO passing</li>
+            <li>You may pass when: dashed yellow on YOUR side</li>
+            <li>Must have 200 ft clear sight ahead to pass</li>
+            <li>No passing within 100 ft of intersection</li>
+            <li>No passing on hills or curves</li>
+            <li>Signal for 100 ft before turning (300 ft on highway)</li>
+            <li>Keep right except to pass on multi-lane roads</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Parking -->
+      <div class="note-card">
+        <div class="note-header" style="color:var(--muted);">🅿️ PARKING RULES</div>
+        <div class="note-body">
+          <ul>
+            <li>No parking within 15 ft of fire hydrant</li>
+            <li>No parking within 20 ft of crosswalk</li>
+            <li>No parking within 30 ft of stop sign</li>
+            <li>No parking on a hill without curbing wheels</li>
+            <li>Downhill facing curb: wheels INTO curb</li>
+            <li>Uphill with curb: wheels AWAY from curb</li>
+            <li>Park on right side of road (same direction as traffic)</li>
+            <li>Yellow curb = no stopping/standing/parking</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Traffic Signals -->
+      <div class="note-card">
+        <div class="note-header" style="color:var(--green);">🚦 TRAFFIC SIGNALS</div>
+        <div class="note-body">
+          <ul>
+            <li>Green light = proceed (check for cross traffic first)</li>
+            <li>Yellow light = prepare to STOP (not speed up)</li>
+            <li>Red light = STOP; may turn right after full stop (unless signed)</li>
+            <li>Flashing red = treat as STOP sign</li>
+            <li>Flashing yellow = slow down, proceed with caution</li>
+            <li>Green arrow = protected turn, proceed</li>
+            <li>No signal = treat as 4-way stop</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- School Buses -->
+      <div class="note-card">
+        <div class="note-header" style="color:var(--accent);">🚌 SCHOOL BUSES</div>
+        <div class="note-body">
+          <ul>
+            <li>STOP for school bus flashing red lights</li>
+            <li>Stop 20 feet away from bus</li>
+            <li>Both directions must stop (undivided road)</li>
+            <li>Divided highway: only same-side traffic stops</li>
+            <li>Do not proceed until lights stop, arm retracts</li>
+            <li>Penalty: $300–$1,000 fine for violating</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Seat Belts -->
+      <div class="note-card">
+        <div class="note-header" style="color:var(--accent3);">🪑 SEAT BELTS & SAFETY</div>
+        <div class="note-body">
+          <ul>
+            <li>Seat belts required for ALL occupants in Kansas</li>
+            <li>Children under 4: must be in child safety seat</li>
+            <li>Children 4–7 (under 80 lbs): booster seat required</li>
+            <li>Driver is responsible for child passengers</li>
+            <li>Motorcyclists under 18: helmet required in KS</li>
+            <li>Cell phone use while driving: distracting driving law</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Sign Colors -->
+      <div class="note-card">
+        <div class="note-header" style="color:var(--accent);">🎨 SIGN COLOR MEANINGS</div>
+        <div class="note-body">
+          <ul>
+            <li>RED — Stop, Yield, Prohibition (do not do)</li>
+            <li>YELLOW — General warning ahead</li>
+            <li>GREEN — Guide info, directions, distances</li>
+            <li>ORANGE — Work zone / construction warning</li>
+            <li>BLUE — Motorist services (gas, food, hospital)</li>
+            <li>BROWN — Recreation & cultural interest</li>
+            <li>FLUORESCENT YELLOW-GREEN — School / pedestrian zones</li>
+            <li>WHITE — Regulatory (speed limits, restrictions)</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Sign Shapes -->
+      <div class="note-card">
+        <div class="note-header" style="color:var(--accent);">🔷 SIGN SHAPES</div>
+        <div class="note-body">
+          <ul>
+            <li>OCTAGON — STOP (only sign with this shape)</li>
+            <li>TRIANGLE (inverted) — YIELD</li>
+            <li>DIAMOND — Warning / caution</li>
+            <li>RECTANGLE (vertical) — Regulatory</li>
+            <li>RECTANGLE (horizontal) — Guide info</li>
+            <li>PENTAGON — School zone ahead</li>
+            <li>CIRCLE — Railroad crossing advance</li>
+            <li>PENNANT (right) — No passing zone</li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- KS Specific -->
+      <div class="note-card">
+        <div class="note-header" style="color:var(--accent2);">🌻 KANSAS SPECIFIC RULES</div>
+        <div class="note-body">
+          <ul>
+            <li>Kansas uses Move Over Law (slow/move for stopped emergency vehicles)</li>
+            <li>Farm vehicles: may travel on highways (yield to them)</li>
+            <li>Hands-free device recommended (no specific ban yet for adults)</li>
+            <li>Headlights: required from dusk to dawn + in rain</li>
+            <li>High beams: dim within 500 ft of oncoming car</li>
+            <li>Dim high beams within 300 ft when following</li>
+            <li>License plates: front & rear required</li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- ROAD SIGNS -->
+<div id="signs" class="section">
+  <div class="container">
+    <div class="section-title">ROAD SIGNS</div>
+    <div class="section-sub">Click any sign to learn what it means</div>
+
+    <div class="signs-filter">
+      <button class="filter-btn active" onclick="filterSigns('all',this)">All Signs</button>
+      <button class="filter-btn" onclick="filterSigns('warning',this)">⚠️ Warning</button>
+      <button class="filter-btn" onclick="filterSigns('regulatory',this)">🚫 Regulatory</button>
+      <button class="filter-btn" onclick="filterSigns('guide',this)">🗺️ Guide</button>
+      <button class="filter-btn" onclick="filterSigns('services',this)">🔵 Services</button>
+      <button class="filter-btn" onclick="filterSigns('construction',this)">🔶 Construction</button>
+      <button class="filter-btn" onclick="filterSigns('railroad',this)">🚂 Railroad</button>
+      <button class="filter-btn" onclick="filterSigns('school',this)">🏫 School</button>
+    </div>
+
+    <div class="signs-grid" id="signsGrid"></div>
+  </div>
+</div>
+
+<!-- QUIZ -->
+<div id="quiz" class="section">
+  <div class="container">
+    <div class="section-title">PRACTICE QUIZ</div>
+    <div class="section-sub">Test your knowledge — just like the real Kansas DMV test</div>
+
+    <div id="quizSelector">
+      <div class="quiz-selector">
+        <div class="quiz-mode-card selected" onclick="selectMode('all',this)">
+          <div class="icon">🎯</div>
+          <h3>Full Practice Test</h3>
+          <p>25 questions, all topics</p>
+        </div>
+        <div class="quiz-mode-card" onclick="selectMode('signs',this)">
+          <div class="icon">🚦</div>
+          <h3>Road Signs Only</h3>
+          <p>Identify signs & meanings</p>
+        </div>
+        <div class="quiz-mode-card" onclick="selectMode('rules',this)">
+          <div class="icon">📋</div>
+          <h3>Rules & Laws</h3>
+          <p>Speed, right-of-way, parking</p>
+        </div>
+        <div class="quiz-mode-card" onclick="selectMode('hard',this)">
+          <div class="icon">🔥</div>
+          <h3>Hard Mode</h3>
+          <p>Tricky Kansas-specific questions</p>
+        </div>
+      </div>
+      <button class="start-quiz-btn" onclick="startQuiz()">▶ START QUIZ</button>
+    </div>
+
+    <div id="quizArea" style="display:none;">
+      <div class="quiz-container">
+        <div class="quiz-meta">
+          <span class="quiz-progress" id="qProgress">Question 1 / 25</span>
+          <span class="quiz-score" id="qScore">✓ 0 &nbsp; ✗ 0</span>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" id="progressFill" style="width:0%"></div></div>
+
+        <div class="question-card" id="questionCard">
+          <div class="q-category" id="qCat">CATEGORY</div>
+          <div class="q-text" id="qText">Question text</div>
+          <div class="q-sign-display" id="qSignDisplay"></div>
+          <div class="answers" id="answersDiv"></div>
+          <div class="explanation" id="explanation"></div>
+        </div>
+        <button class="next-btn" id="nextBtn" onclick="nextQuestion()">NEXT QUESTION →</button>
+      </div>
+    </div>
+
+    <div class="quiz-result" id="quizResult">
+      <div class="result-score" id="resultScore">0/25</div>
+      <div class="result-label" id="resultLabel">Loading result...</div>
+      <div id="resultEmoji" style="font-size:4rem;margin:1rem 0;"></div>
+      <div id="resultMsg" style="color:var(--muted);margin-bottom:2rem;font-size:0.95rem;"></div>
+      <button class="btn btn-primary" onclick="restartQuiz()" style="margin-right:10px;">TRY AGAIN</button>
+      <button class="btn btn-secondary" onclick="showSection('notes',document.querySelectorAll('.nav-tab')[1])">REVIEW NOTES</button>
+    </div>
+
+  </div>
+</div>
+
+<!-- CHEAT SHEET MODAL -->
+<div class="modal-overlay" id="cheatModal">
+  <div class="modal">
+    <button class="close-modal" onclick="closeCheat()">✕</button>
+    <div class="modal-title">🔑 ULTIMATE CHEAT SHEET</div>
+    <div style="background:rgba(232,69,42,0.1);border:1px solid var(--accent2);border-radius:8px;padding:12px;margin-bottom:1.5rem;font-size:0.85rem;color:var(--accent2);">
+      ⚡ Memorize these key numbers and you'll pass your Kansas DMV test!
+    </div>
+    <div class="cheat-grid">
+      <div class="cheat-item">
+        <h4>🚗 SPEED LIMITS</h4>
+        <p>Interstate: 75 mph<br>State highway: 65 mph<br>City: 30 mph<br>School zone: 20 mph<br>Alley: 15 mph</p>
+      </div>
+      <div class="cheat-item">
+        <h4>🍺 BAC LIMITS</h4>
+        <p>Adults 21+: 0.08%<br>CDL drivers: 0.04%<br>Under 21: 0.02%<br>Refusal = 1-yr suspension</p>
+      </div>
+      <div class="cheat-item">
+        <h4>🚌 SCHOOL BUS</h4>
+        <p>Stop 20 ft away<br>Both directions (undivided)<br>Only same side (divided)</p>
+      </div>
+      <div class="cheat-item">
+        <h4>💡 HEADLIGHTS</h4>
+        <p>Dim within 500 ft oncoming<br>Dim within 300 ft following<br>Use in rain, dusk to dawn</p>
+      </div>
+      <div class="cheat-item">
+        <h4>🅿️ NO PARKING</h4>
+        <p>15 ft from hydrant<br>20 ft from crosswalk<br>30 ft from stop sign</p>
+      </div>
+      <div class="cheat-item">
+        <h4>✋ RIGHT OF WAY</h4>
+        <p>4-way: first arrive first go<br>Tie: yield to RIGHT<br>Always yield to emergency</p>
+      </div>
+      <div class="cheat-item">
+        <h4>↔️ PASSING</h4>
+        <p>Signal 100 ft before turn<br>300 ft on highway<br>200 ft clear sight needed<br>100 ft from intersection = NO</p>
+      </div>
+      <div class="cheat-item">
+        <h4>🎨 SIGN COLORS</h4>
+        <p>Red = stop/prohibition<br>Yellow = warning<br>Orange = construction<br>Blue = services<br>Green = guide</p>
+      </div>
+      <div class="cheat-item">
+        <h4>🔷 SIGN SHAPES</h4>
+        <p>8-sided = STOP only<br>Triangle = YIELD only<br>Diamond = Warning<br>Pentagon = School<br>Circle = Railroad</p>
+      </div>
+      <div class="cheat-item">
+        <h4>🪑 SAFETY</h4>
+        <p>All occupants: seat belt<br>Under 4: child seat<br>4–7 / under 80 lbs: booster<br>Under 18 on motorcycle: helmet</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SIGN DETAIL MODAL -->
+<div class="sign-modal" id="signModal" onclick="closeSignModal(event)">
+  <div class="sign-modal-content">
+    <div class="q-sign-display"><div id="modalSignSvg" class="sign-visual" style="width:120px;height:120px;margin:0 auto;"></div></div>
+    <h2 id="modalSignName"></h2>
+    <div id="modalSignCode" style="font-family:'JetBrains Mono',monospace;font-size:0.75rem;color:var(--muted);margin-bottom:10px;"></div>
+    <p id="modalSignDesc"></p>
+    <button onclick="closeSignModal()" style="margin-top:1.5rem;padding:10px 28px;background:var(--accent);color:#000;border:none;border-radius:8px;font-family:'Bebas Neue',sans-serif;font-size:1rem;letter-spacing:2px;cursor:pointer;">GOT IT</button>
+  </div>
+</div>
+
+<script>
+// ===================== SIGN SVGs =====================
+const signs = [
+  // REGULATORY
+  { id:'stop', name:'Stop', cat:'regulatory', code:'R1-1', desc:'Come to a complete stop. Yield to all cross traffic and pedestrians before proceeding.', svg: `<svg viewBox="0 0 80 80"><polygon points="24,8 56,8 72,24 72,56 56,72 24,72 8,56 8,24" fill="#c0392b" stroke="white" stroke-width="3"/><text x="40" y="46" text-anchor="middle" fill="white" font-family="Arial Black" font-size="13" font-weight="900">STOP</text></svg>` },
+  { id:'yield', name:'Yield', cat:'regulatory', code:'R1-2', desc:'Slow down and give the right-of-way to traffic on the road you are entering.', svg: `<svg viewBox="0 0 80 80"><polygon points="40,70 8,18 72,18" fill="white" stroke="#c0392b" stroke-width="5"/><text x="40" y="48" text-anchor="middle" fill="#c0392b" font-family="Arial Black" font-size="11" font-weight="900">YIELD</text></svg>` },
+  { id:'do-not-enter', name:'Do Not Enter', cat:'regulatory', code:'R5-1', desc:'Do not drive into this roadway. Used on one-way streets and exit ramps.', svg: `<svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="36" fill="#c0392b" stroke="white" stroke-width="3"/><rect x="15" y="34" width="50" height="12" fill="white" rx="2"/><text x="40" y="62" text-anchor="middle" fill="white" font-family="Arial" font-size="7.5" font-weight="900">DO NOT</text><text x="40" y="71" text-anchor="middle" fill="white" font-family="Arial" font-size="7.5" font-weight="900">ENTER</text></svg>` },
+  { id:'no-left-turn', name:'No Left Turn', cat:'regulatory', code:'R3-2', desc:'Left turns are prohibited at this intersection.', svg: `<svg viewBox="0 0 80 80"><rect x="5" y="5" width="70" height="70" rx="8" fill="white" stroke="#ddd" stroke-width="2"/><circle cx="40" cy="40" r="30" fill="none" stroke="#c0392b" stroke-width="6"/><line x1="60" y1="20" x2="20" y2="60" stroke="#c0392b" stroke-width="6"/><path d="M 30 45 L 25 35 L 40 38" fill="none" stroke="#333" stroke-width="4" stroke-linecap="round"/><path d="M 25 35 Q 35 25 50 38" fill="none" stroke="#333" stroke-width="4" stroke-linecap="round"/></svg>` },
+  { id:'no-uturn', name:'No U-Turn', cat:'regulatory', code:'R3-4', desc:'U-turns are prohibited. You cannot reverse your direction of travel here.', svg: `<svg viewBox="0 0 80 80"><rect x="5" y="5" width="70" height="70" rx="8" fill="white" stroke="#ddd" stroke-width="2"/><circle cx="40" cy="40" r="30" fill="none" stroke="#c0392b" stroke-width="6"/><line x1="60" y1="20" x2="20" y2="60" stroke="#c0392b" stroke-width="6"/><path d="M 45 50 L 45 32 Q 45 22 32 22 Q 20 22 20 32 L 20 45" fill="none" stroke="#333" stroke-width="4" stroke-linecap="round"/><polygon points="15,43 25,43 20,52" fill="#333"/></svg>` },
+  { id:'no-right-turn', name:'No Right Turn', cat:'regulatory', code:'R3-1', desc:'Right turns are prohibited at this intersection.', svg: `<svg viewBox="0 0 80 80"><rect x="5" y="5" width="70" height="70" rx="8" fill="white" stroke="#ddd" stroke-width="2"/><circle cx="40" cy="40" r="30" fill="none" stroke="#c0392b" stroke-width="6"/><line x1="60" y1="20" x2="20" y2="60" stroke="#c0392b" stroke-width="6"/><path d="M 50 45 L 55 35 L 40 38" fill="none" stroke="#333" stroke-width="4" stroke-linecap="round"/><path d="M 55 35 Q 45 25 30 38" fill="none" stroke="#333" stroke-width="4" stroke-linecap="round"/></svg>` },
+  { id:'speed-limit', name:'Speed Limit 65', cat:'regulatory', code:'R2-1', desc:'Maximum speed allowed is 65 mph. This is the posted limit — reduce speed in bad conditions.', svg: `<svg viewBox="0 0 80 80"><rect x="8" y="5" width="64" height="70" rx="4" fill="white" stroke="#333" stroke-width="3"/><text x="40" y="30" text-anchor="middle" fill="#333" font-family="Arial" font-size="11" font-weight="600">SPEED</text><text x="40" y="43" text-anchor="middle" fill="#333" font-family="Arial" font-size="11" font-weight="600">LIMIT</text><text x="40" y="66" text-anchor="middle" fill="#333" font-family="Arial Black" font-size="22" font-weight="900">65</text></svg>` },
+  { id:'one-way', name:'One Way', cat:'regulatory', code:'R6-1', desc:'Traffic flows in one direction only — the direction shown by the arrow.', svg: `<svg viewBox="0 0 80 80"><rect x="5" y="22" width="70" height="36" rx="4" fill="#333" stroke="none"/><polygon points="18,40 45,27 45,35 65,35 65,45 45,45 45,53" fill="white"/></svg>` },
+  { id:'no-trucks', name:'No Trucks', cat:'regulatory', code:'R5-2', desc:'Trucks are prohibited from this road.', svg: `<svg viewBox="0 0 80 80"><rect x="5" y="5" width="70" height="70" rx="8" fill="white" stroke="#ddd" stroke-width="2"/><circle cx="40" cy="40" r="30" fill="none" stroke="#c0392b" stroke-width="6"/><line x1="60" y1="20" x2="20" y2="60" stroke="#c0392b" stroke-width="6"/><rect x="18" y="34" width="30" height="16" rx="2" fill="#555"/><rect x="48" y="38" width="14" height="12" rx="1" fill="#555"/><circle cx="26" cy="52" r="4" fill="#333"/><circle cx="46" cy="52" r="4" fill="#333"/></svg>` },
+  { id:'no-parking', name:'No Parking', cat:'regulatory', code:'R8-3a', desc:'Parking is prohibited. You may not leave your vehicle unattended here.', svg: `<svg viewBox="0 0 80 80"><rect x="5" y="5" width="70" height="70" rx="8" fill="white" stroke="#ddd" stroke-width="2"/><circle cx="40" cy="40" r="30" fill="none" stroke="#c0392b" stroke-width="6"/><line x1="60" y1="20" x2="20" y2="60" stroke="#c0392b" stroke-width="6"/><text x="40" y="50" text-anchor="middle" fill="#333" font-family="Arial Black" font-size="28" font-weight="900">P</text></svg>` },
+
+  // WARNING
+  { id:'warn-left-turn', name:'Left Turn Ahead', cat:'warning', code:'W1-1', desc:'The road curves sharply to the left ahead. Slow down and stay in your lane.', svg: `<svg viewBox="0 0 80 80"><rect x="10" y="10" width="60" height="60" rx="4" fill="#f5c518" stroke="#333" stroke-width="2" transform="rotate(45 40 40)"/><path d="M 50 50 L 50 35 Q 50 28 40 28 Q 30 28 30 35 L 30 45" fill="none" stroke="#333" stroke-width="5" stroke-linecap="round"/><polygon points="24,43 36,43 30,52" fill="#333"/></svg>` },
+  { id:'warn-right-curve', name:'Right Curve Ahead', cat:'warning', code:'W1-2', desc:'The road curves to the right ahead. Reduce speed before entering the curve.', svg: `<svg viewBox="0 0 80 80"><rect x="10" y="10" width="60" height="60" rx="4" fill="#f5c518" stroke="#333" stroke-width="2" transform="rotate(45 40 40)"/><path d="M 30 50 L 30 35 Q 30 28 40 28 Q 50 28 50 35 L 50 48" fill="none" stroke="#333" stroke-width="5" stroke-linecap="round"/><polygon points="44,46 56,46 50,55" fill="#333"/></svg>` },
+  { id:'warn-winding', name:'Winding Road', cat:'warning', code:'W1-5', desc:'The road ahead has several curves. Reduce speed and drive with caution.', svg: `<svg viewBox="0 0 80 80"><rect x="10" y="10" width="60" height="60" rx="4" fill="#f5c518" stroke="#333" stroke-width="2" transform="rotate(45 40 40)"/><path d="M 40 58 Q 50 50 40 42 Q 30 34 40 26 Q 47 20 52 23" fill="none" stroke="#333" stroke-width="5" stroke-linecap="round"/></svg>` },
+  { id:'warn-crossroad', name:'Cross Road Ahead', cat:'warning', code:'W2-1', desc:'A cross road intersection is ahead. Watch for traffic entering from the sides.', svg: `<svg viewBox="0 0 80 80"><rect x="10" y="10" width="60" height="60" rx="4" fill="#f5c518" stroke="#333" stroke-width="2" transform="rotate(45 40 40)"/><line x1="40" y1="20" x2="40" y2="60" stroke="#333" stroke-width="5" stroke-linecap="round"/><line x1="20" y1="40" x2="60" y2="40" stroke="#333" stroke-width="5" stroke-linecap="round"/></svg>` },
+  { id:'warn-pedestrian', name:'Pedestrian Crossing', cat:'warning', code:'W11-2', desc:'Pedestrians may be crossing the road ahead. Watch carefully and be prepared to yield.', svg: `<svg viewBox="0 0 80 80"><rect x="10" y="10" width="60" height="60" rx="4" fill="#f5c518" stroke="#333" stroke-width="2" transform="rotate(45 40 40)"/><circle cx="40" cy="28" r="5" fill="#333"/><path d="M 40 33 L 40 50" stroke="#333" stroke-width="4" stroke-linecap="round"/><path d="M 40 40 L 32 48" stroke="#333" stroke-width="3.5" stroke-linecap="round"/><path d="M 40 40 L 48 48" stroke="#333" stroke-width="3.5" stroke-linecap="round"/><path d="M 33 50 L 38 42" stroke="#333" stroke-width="3" stroke-linecap="round"/><path d="M 47 50 L 42 42" stroke="#333" stroke-width="3" stroke-linecap="round"/></svg>` },
+  { id:'warn-deer', name:'Deer Crossing', cat:'warning', code:'W11-3', desc:'Deer frequently cross this area. Slow down, especially at dawn and dusk.', svg: `<svg viewBox="0 0 80 80"><rect x="10" y="10" width="60" height="60" rx="4" fill="#f5c518" stroke="#333" stroke-width="2" transform="rotate(45 40 40)"/><path d="M 35 53 L 38 42 L 40 35 L 42 42 L 45 53" fill="none" stroke="#333" stroke-width="3" stroke-linecap="round"/><ellipse cx="40" cy="33" rx="7" ry="5" fill="#333"/><circle cx="40" cy="26" r="4" fill="#333"/><path d="M 37 22 L 34 18 M 43 22 L 46 18 M 34 18 L 32 15 M 46 18 L 48 15" stroke="#333" stroke-width="2" stroke-linecap="round"/></svg>` },
+  { id:'warn-signal', name:'Signal Ahead', cat:'warning', code:'W3-3', desc:'A traffic signal is ahead. Be prepared to stop.', svg: `<svg viewBox="0 0 80 80"><rect x="10" y="10" width="60" height="60" rx="4" fill="#f5c518" stroke="#333" stroke-width="2" transform="rotate(45 40 40)"/><rect x="32" y="24" width="16" height="34" rx="3" fill="#333"/><circle cx="40" cy="30" r="4" fill="#ef4444"/><circle cx="40" cy="40" r="4" fill="#f5c518"/><circle cx="40" cy="50" r="4" fill="#22c55e"/></svg>` },
+  { id:'warn-school', name:'School Zone Ahead', cat:'warning', code:'S1-1', desc:'School zone ahead. Slow to 20 mph when children are present.', svg: `<svg viewBox="0 0 80 80"><polygon points="40,10 70,60 10,60" fill="#8bc34a" stroke="#333" stroke-width="2"/><polygon points="40,12 70,59 10,59" fill="none" stroke="#8bc34a" stroke-width="1"/><circle cx="34" cy="35" r="4" fill="#333"/><path d="M 34 39 L 34 50" stroke="#333" stroke-width="3" stroke-linecap="round"/><path d="M 34 43 L 29 48" stroke="#333" stroke-width="2.5" stroke-linecap="round"/><path d="M 34 43 L 39 48" stroke="#333" stroke-width="2.5" stroke-linecap="round"/><circle cx="47" cy="35" r="4" fill="#333"/><path d="M 47 39 L 47 50" stroke="#333" stroke-width="3" stroke-linecap="round"/><path d="M 47 43 L 42 48" stroke="#333" stroke-width="2.5" stroke-linecap="round"/><path d="M 47 43 L 52 48" stroke="#333" stroke-width="2.5" stroke-linecap="round"/></svg>` },
+  { id:'warn-hill', name:'Hill Ahead', cat:'warning', code:'W7-1', desc:'A steep hill is ahead. Trucks should check brakes. Use lower gear going down.', svg: `<svg viewBox="0 0 80 80"><rect x="10" y="10" width="60" height="60" rx="4" fill="#f5c518" stroke="#333" stroke-width="2" transform="rotate(45 40 40)"/><path d="M 25 50 L 40 28 L 55 50" fill="none" stroke="#333" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>` },
+  { id:'warn-slippery', name:'Slippery When Wet', cat:'warning', code:'W8-5', desc:'Road surface becomes slippery when wet. Reduce speed in rain or snow.', svg: `<svg viewBox="0 0 80 80"><rect x="10" y="10" width="60" height="60" rx="4" fill="#f5c518" stroke="#333" stroke-width="2" transform="rotate(45 40 40)"/><path d="M 30 50 Q 35 40 30 30 M 40 50 Q 45 40 40 30 M 50 50 Q 55 40 50 30" fill="none" stroke="#333" stroke-width="3.5" stroke-linecap="round"/></svg>` },
+  { id:'warn-no-passing', name:'No Passing Zone', cat:'warning', code:'W14-3', desc:'You are entering a no-passing zone. Do not pass other vehicles.', svg: `<svg viewBox="0 0 80 80"><polygon points="5,40 75,10 75,70" fill="#f5c518" stroke="#333" stroke-width="2"/><text x="42" y="35" text-anchor="middle" fill="#333" font-family="Arial" font-size="7" font-weight="700">NO</text><text x="42" y="44" text-anchor="middle" fill="#333" font-family="Arial" font-size="7" font-weight="700">PASSING</text><text x="42" y="53" text-anchor="middle" fill="#333" font-family="Arial" font-size="7" font-weight="700">ZONE</text></svg>` },
+  { id:'warn-yield-ahead', name:'Yield Ahead', cat:'warning', code:'W3-2a', desc:'A yield sign is ahead. Prepare to slow down and give the right-of-way.', svg: `<svg viewBox="0 0 80 80"><rect x="10" y="10" width="60" height="60" rx="4" fill="#f5c518" stroke="#333" stroke-width="2" transform="rotate(45 40 40)"/><polygon points="40,30 52,50 28,50" fill="white" stroke="#333" stroke-width="3"/><text x="40" y="47" text-anchor="middle" fill="#333" font-family="Arial Black" font-size="9" font-weight="900">Y</text></svg>` },
+  { id:'warn-stop-ahead', name:'Stop Ahead', cat:'warning', code:'W3-1a', desc:'A stop sign is ahead. Begin slowing down and prepare to stop completely.', svg: `<svg viewBox="0 0 80 80"><rect x="10" y="10" width="60" height="60" rx="4" fill="#f5c518" stroke="#333" stroke-width="2" transform="rotate(45 40 40)"/><polygon points="40,26 47,33 47,47 40,54 33,47 33,33" fill="#c0392b" stroke="white" stroke-width="1.5"/><text x="40" y="43" text-anchor="middle" fill="white" font-family="Arial Black" font-size="7.5" font-weight="900">STOP</text></svg>` },
+  { id:'warn-divided', name:'Divided Highway Ahead', cat:'warning', code:'W6-1', desc:'The road divides ahead into a divided highway with a median. Keep right.', svg: `<svg viewBox="0 0 80 80"><rect x="10" y="10" width="60" height="60" rx="4" fill="#f5c518" stroke="#333" stroke-width="2" transform="rotate(45 40 40)"/><path d="M 40 56 L 40 24" stroke="#333" stroke-width="3" stroke-linecap="round"/><path d="M 40 56 L 32 44 M 40 56 L 48 44" fill="none" stroke="#333" stroke-width="3" stroke-linecap="round"/></svg>` },
+  { id:'warn-truck', name:'Truck Crossing', cat:'warning', code:'W11-10', desc:'Trucks enter or cross the road ahead. Watch for slow-moving trucks.', svg: `<svg viewBox="0 0 80 80"><rect x="10" y="10" width="60" height="60" rx="4" fill="#f5c518" stroke="#333" stroke-width="2" transform="rotate(45 40 40)"/><rect x="22" y="35" width="24" height="14" rx="2" fill="#333"/><rect x="46" y="39" width="12" height="10" rx="1" fill="#333"/><circle cx="28" cy="51" r="4" fill="#555"/><circle cx="44" cy="51" r="4" fill="#555"/><circle cx="54" cy="51" r="4" fill="#555"/></svg>` },
+  { id:'warn-twoway', name:'Two Way Traffic', cat:'warning', code:'W6-3', desc:'Two-way traffic ahead. Oncoming vehicles will be sharing the road.', svg: `<svg viewBox="0 0 80 80"><rect x="10" y="10" width="60" height="60" rx="4" fill="#f5c518" stroke="#333" stroke-width="2" transform="rotate(45 40 40)"/><path d="M 25 40 L 55 40" stroke="#333" stroke-width="4"/><polygon points="20,40 30,34 30,46" fill="#333"/><polygon points="60,40 50,34 50,46" fill="#333"/></svg>` },
+
+  // GUIDE
+  { id:'guide-interstate', name:'Interstate Route', cat:'guide', code:'M1-1', desc:'Blue shield with red top identifies interstate highway numbers. These are major divided highways.', svg: `<svg viewBox="0 0 80 80"><path d="M 15,15 Q 15,10 40,8 Q 65,10 65,15 L 68,55 Q 68,70 40,75 Q 12,70 12,55 Z" fill="#1a4b8c" stroke="white" stroke-width="2"/><rect x="15" y="10" width="50" height="16" fill="#c0392b" rx="2"/><text x="40" y="22" text-anchor="middle" fill="white" font-family="Arial" font-size="9" font-weight="700">INTERSTATE</text><text x="40" y="55" text-anchor="middle" fill="white" font-family="Arial Black" font-size="22" font-weight="900">22</text></svg>` },
+  { id:'guide-dest', name:'Destination Sign', cat:'guide', code:'E7', desc:'Green rectangular signs show destinations and distances in miles ahead.', svg: `<svg viewBox="0 0 80 80"><rect x="5" y="20" width="70" height="40" rx="3" fill="#1a6b3a"/><text x="40" y="35" text-anchor="middle" fill="white" font-family="Arial" font-size="8" font-weight="600">Greenville  40</text><text x="40" y="46" text-anchor="middle" fill="white" font-family="Arial" font-size="8" font-weight="600">St. Louis 125</text></svg>` },
+  { id:'guide-exit', name:'Exit Sign', cat:'guide', code:'E5-1a', desc:'Green signs with exit numbers tell drivers which exit to take for their destination.', svg: `<svg viewBox="0 0 80 80"><rect x="5" y="15" width="70" height="50" rx="3" fill="#1a6b3a"/><text x="40" y="35" text-anchor="middle" fill="white" font-family="Arial" font-size="9">EXIT</text><text x="40" y="52" text-anchor="middle" fill="white" font-family="Arial Black" font-size="22" font-weight="900">44</text></svg>` },
+
+  // SERVICES
+  { id:'serv-gas', name:'Gas Station', cat:'services', code:'D9-7', desc:'Blue signs indicate motorist services nearby. This one means a gas station is available.', svg: `<svg viewBox="0 0 80 80"><rect x="5" y="5" width="70" height="70" rx="6" fill="#1a4b8c"/><rect x="22" y="25" width="22" height="30" rx="2" fill="white"/><rect x="20" y="22" width="26" height="5" rx="1" fill="white"/><rect x="44" y="32" width="12" height="18" rx="2" fill="white"/><rect x="44" y="28" width="5" height="6" rx="1" fill="white"/><path d="M 56 30 Q 62 30 62 38 L 62 46" stroke="white" stroke-width="3" fill="none" stroke-linecap="round"/></svg>` },
+  { id:'serv-hospital', name:'Hospital', cat:'services', code:'D9-2', desc:'A hospital is accessible from this road. Emergency medical care is available nearby.', svg: `<svg viewBox="0 0 80 80"><rect x="5" y="5" width="70" height="70" rx="6" fill="#1a4b8c"/><text x="40" y="52" text-anchor="middle" fill="white" font-family="Arial Black" font-size="40" font-weight="900">H</text></svg>` },
+  { id:'serv-food', name:'Food', cat:'services', code:'D9-8', desc:'Restaurant or food service is available near this exit or road.', svg: `<svg viewBox="0 0 80 80"><rect x="5" y="5" width="70" height="70" rx="6" fill="#1a4b8c"/><circle cx="40" cy="40" r="18" fill="white"/><rect x="34" y="25" width="4" height="30" rx="2" fill="#1a4b8c"/><rect x="42" y="25" width="4" height="30" rx="2" fill="#1a4b8c"/><rect x="30" y="35" width="20" height="4" rx="2" fill="#1a4b8c"/></svg>` },
+  { id:'serv-lodging', name:'Lodging', cat:'services', code:'D9-9', desc:'Motel or hotel is available at or near this exit.', svg: `<svg viewBox="0 0 80 80"><rect x="5" y="5" width="70" height="70" rx="6" fill="#1a4b8c"/><rect x="18" y="38" width="44" height="22" rx="2" fill="white"/><ellipse cx="40" cy="38" rx="14" ry="10" fill="white"/><circle cx="40" cy="34" r="4" fill="#1a4b8c"/></svg>` },
+  { id:'serv-hiking', name:'Hiking Trail', cat:'services', code:'RL-100', desc:'Brown recreation signs indicate trails or parks. This one shows a hiking trail.', svg: `<svg viewBox="0 0 80 80"><rect x="5" y="5" width="70" height="70" rx="6" fill="#5d4037"/><circle cx="33" cy="26" r="5" fill="white"/><path d="M 33 31 L 28 50 M 33 31 L 38 50 M 30 40 L 36 40 M 28 45 L 25 55 M 38 45 L 41 55" stroke="white" stroke-width="3" stroke-linecap="round"/><circle cx="52" cy="26" r="5" fill="white"/><path d="M 52 31 L 47 50 M 52 31 L 57 50 M 49 40 L 55 40 M 47 45 L 44 55 M 57 45 L 60 55" stroke="white" stroke-width="3" stroke-linecap="round"/></svg>` },
+
+  // CONSTRUCTION
+  { id:'constr-workers', name:'Workers Ahead', cat:'construction', code:'W21-1a', desc:'Road workers are ahead. Slow down, be alert, and obey flaggers and lane markings.', svg: `<svg viewBox="0 0 80 80"><rect x="10" y="10" width="60" height="60" rx="4" fill="#e67e22" stroke="#333" stroke-width="2" transform="rotate(45 40 40)"/><circle cx="40" cy="26" r="5" fill="#333"/><path d="M 40 31 L 33 50" stroke="#333" stroke-width="4" stroke-linecap="round"/><path d="M 40 31 L 47 50" stroke="#333" stroke-width="4" stroke-linecap="round"/><path d="M 33 38 L 47 38" stroke="#333" stroke-width="3" stroke-linecap="round"/><path d="M 38 48 Q 40 55 42 48" fill="#333"/></svg>` },
+  { id:'constr-flagger', name:'Flagger Ahead', cat:'construction', code:'W20-7a', desc:'A person with a flag or stop/slow paddle is controlling traffic ahead. Obey their instructions.', svg: `<svg viewBox="0 0 80 80"><rect x="10" y="10" width="60" height="60" rx="4" fill="#e67e22" stroke="#333" stroke-width="2" transform="rotate(45 40 40)"/><circle cx="40" cy="24" r="5" fill="#333"/><path d="M 40 29 L 40 52" stroke="#333" stroke-width="4" stroke-linecap="round"/><path d="M 40 36 L 30 36" stroke="#333" stroke-width="3" stroke-linecap="round"/><path d="M 50 30 L 40 35" stroke="#333" stroke-width="3" stroke-linecap="round"/><rect x="50" y="25" width="8" height="6" rx="1" fill="#333"/></svg>` },
+  { id:'constr-detour', name:'Detour', cat:'construction', code:'M4-10', desc:'Traffic must follow the detour route. The normal road is closed ahead.', svg: `<svg viewBox="0 0 80 80"><rect x="5" y="20" width="70" height="40" rx="4" fill="#333"/><text x="30" y="45" text-anchor="middle" fill="#e67e22" font-family="Arial Black" font-size="11" font-weight="900">DETOUR</text><polygon points="52,40 68,40 68,33 78,40 68,47 68,40" fill="#e67e22"/></svg>` },
+  { id:'constr-road-work', name:'Road Work Ahead', cat:'construction', code:'G20-1', desc:'Road construction is occurring in the area ahead. Reduce speed and watch for lane changes.', svg: `<svg viewBox="0 0 80 80"><rect x="5" y="10" width="70" height="60" rx="6" fill="#e67e22"/><text x="40" y="32" text-anchor="middle" fill="#333" font-family="Arial Black" font-size="9" font-weight="900">ROAD WORK</text><text x="40" y="46" text-anchor="middle" fill="#333" font-family="Arial Black" font-size="9" font-weight="900">NEXT 5 MILES</text></svg>` },
+
+  // RAILROAD
+  { id:'rail-crossing', name:'Railroad Crossing', cat:'railroad', code:'W10-1', desc:'A railroad crossing is ahead. Slow down, look both ways, and stop if a train is coming.', svg: `<svg viewBox="0 0 80 80"><circle cx="40" cy="40" r="36" fill="#f5c518" stroke="#333" stroke-width="3"/><line x1="18" y1="18" x2="62" y2="62" stroke="#333" stroke-width="8" stroke-linecap="round"/><line x1="62" y1="18" x2="18" y2="62" stroke="#333" stroke-width="8" stroke-linecap="round"/><text x="25" y="38" fill="#333" font-family="Arial Black" font-size="10" font-weight="900">R</text><text x="48" y="38" fill="#333" font-family="Arial Black" font-size="10" font-weight="900">R</text></svg>` },
+  { id:'rail-crossbuck', name:'Railroad Crossbuck', cat:'railroad', code:'R15-1', desc:'This X-shaped white sign marks the actual railroad crossing location. Stop if a train is coming.', svg: `<svg viewBox="0 0 80 80"><line x1="15" y1="15" x2="65" y2="65" stroke="white" stroke-width="10" stroke-linecap="round"/><line x1="65" y1="15" x2="15" y2="65" stroke="white" stroke-width="10" stroke-linecap="round"/><text x="40" y="30" text-anchor="middle" fill="#333" font-family="Arial" font-size="7" font-weight="700" transform="rotate(-45 40 30)">RAIL</text><text x="40" y="55" text-anchor="middle" fill="#333" font-family="Arial" font-size="7" font-weight="700" transform="rotate(45 40 55)">ROAD</text><rect x="5" y="5" width="70" height="70" fill="none" stroke="#333" stroke-width="2" rx="2"/></svg>` },
+  { id:'rail-no-left', name:'No Left Turn Across Tracks', cat:'railroad', code:'R3-2a', desc:'Left turns across railroad tracks are prohibited. This prevents vehicles from stalling on tracks.', svg: `<svg viewBox="0 0 80 80"><rect x="5" y="5" width="70" height="70" rx="6" fill="white" stroke="#ddd" stroke-width="2"/><circle cx="40" cy="40" r="30" fill="none" stroke="#c0392b" stroke-width="6"/><line x1="60" y1="20" x2="20" y2="60" stroke="#c0392b" stroke-width="6"/><path d="M 25 35 Q 35 25 50 38" fill="none" stroke="#333" stroke-width="3.5"/><polygon points="20,37 28,30 30,42" fill="#333"/></svg>` },
+  { id:'rail-look', name:'Look Both Ways', cat:'railroad', code:'R15-8', desc:'Reminder to look in both directions before crossing railroad tracks.', svg: `<svg viewBox="0 0 80 80"><rect x="5" y="25" width="70" height="30" rx="4" fill="white" stroke="#333" stroke-width="2"/><polygon points="15,40 25,30 25,50" fill="#333"/><polygon points="65,40 55,30 55,50" fill="#333"/><text x="40" y="44" text-anchor="middle" fill="#333" font-family="Arial Black" font-size="12" font-weight="900">LOOK</text></svg>` },
+];
+
+// ===================== QUESTIONS =====================
+const allQuestions = [
+  // SPEED LIMITS
+  { cat:'SPEED LIMITS', q:'What is the maximum speed limit on a Kansas interstate highway?', opts:['55 mph','65 mph','70 mph','75 mph'], ans:3, ex:'Kansas interstates have a maximum speed limit of 75 mph. However, you must always drive at a safe speed for conditions.' },
+  { cat:'SPEED LIMITS', q:'What is the speed limit in a Kansas school zone when children are present?', opts:['15 mph','20 mph','25 mph','30 mph'], ans:1, ex:'School zones have a 20 mph limit when children are present. Watch for flashing lights and signs.' },
+  { cat:'SPEED LIMITS', q:'What is the default speed limit in a Kansas business or residential district?', opts:['20 mph','25 mph','30 mph','35 mph'], ans:2, ex:'The default speed limit in business or residential areas is 30 mph unless otherwise posted.' },
+  { cat:'SPEED LIMITS', q:'What is the speed limit for alleys or unpaved roads in Kansas?', opts:['10 mph','15 mph','20 mph','25 mph'], ans:1, ex:'Alleys and unpaved roads have a 15 mph limit in Kansas.' },
+  { cat:'SPEED LIMITS', q:'What does a yellow advisory speed sign mean?', opts:['Maximum legal speed','Minimum required speed','Recommended speed for the curve or area','Speed limit for trucks only'], ans:2, ex:'Yellow advisory speed signs are recommendations for safe travel through a curve or area — they are not legally enforced limits.' },
+
+  // RIGHT OF WAY
+  { cat:'RIGHT OF WAY', q:'At a 4-way stop, two cars arrive at the same time. Who goes first?', opts:['The car going straight','The car turning left','The car on the right','The car on the left'], ans:2, ex:'When two cars arrive at a 4-way stop simultaneously, the car on the RIGHT has the right of way.' },
+  { cat:'RIGHT OF WAY', q:'You are making a left turn at an intersection. Who must you yield to?', opts:['Nobody','Oncoming traffic and pedestrians','Pedestrians only','Oncoming traffic only'], ans:1, ex:'When making a left turn, you must yield to both oncoming traffic and pedestrians in your path.' },
+  { cat:'RIGHT OF WAY', q:'An emergency vehicle with sirens is approaching. What should you do?', opts:['Speed up to clear the intersection','Pull to the right and stop','Keep driving at normal speed','Pull to the left and stop'], ans:1, ex:'Always pull to the right side of the road and stop for emergency vehicles with lights/sirens. Do not block intersections.' },
+  { cat:'RIGHT OF WAY', q:'When entering a roundabout, who has the right of way?', opts:['Vehicles entering the roundabout','Vehicles already inside the roundabout','The largest vehicle','Whoever got there first'], ans:1, ex:'Vehicles already traveling inside a roundabout have the right of way. Yield before entering.' },
+  { cat:'RIGHT OF WAY', q:'At a T-intersection (where one road ends), who has the right of way?', opts:['The driver on the road that ends','The driver on the through road','Whoever signals first','The driver turning right'], ans:1, ex:'At a T-intersection, vehicles on the through road have the right of way over the driver on the road that ends.' },
+
+  // SIGNS
+  { cat:'ROAD SIGNS', q:'What does a red octagon shape always mean?', opts:['Yield','Speed limit','Stop','Do Not Enter'], ans:2, ex:'The octagon shape is used ONLY for stop signs. It is the only sign with 8 sides, making it recognizable even from behind.' },
+  { cat:'ROAD SIGNS', q:'What color are warning signs?', opts:['Red','Orange','Yellow','Green'], ans:2, ex:'Warning signs are yellow (or fluorescent yellow-green for school/pedestrian zones). They alert you to hazards ahead.' },
+  { cat:'ROAD SIGNS', q:'A diamond-shaped sign means:', opts:['You must stop','A warning or caution','A regulation you must follow','Information about services'], ans:1, ex:'Diamond shapes are used exclusively for warning signs. They alert drivers to road hazards or changing conditions ahead.' },
+  { cat:'ROAD SIGNS', q:'What shape is used ONLY for the Yield sign?', opts:['Octagon','Circle','Inverted triangle','Pentagon'], ans:2, ex:'The inverted (upside-down) triangle is used only for yield signs, making them immediately recognizable.' },
+  { cat:'ROAD SIGNS', q:'What do BLUE signs indicate?', opts:['Warning ahead','Speed regulations','Motorist services (gas, food, lodging)','Construction zone'], ans:2, ex:'Blue signs indicate motorist services such as gas stations, restaurants, hospitals, and other services for travelers.' },
+  { cat:'ROAD SIGNS', q:'What do ORANGE signs indicate?', opts:['School zones','Construction and work zones','Railroad crossings','Recreational areas'], ans:1, ex:'Orange signs are used in construction and work zones. They warn of temporary conditions and hazards.' },
+  { cat:'ROAD SIGNS', q:'What does a BROWN sign indicate?', opts:['Emergency services','Work zone ahead','Recreation areas or cultural interest','Guide to destinations'], ans:2, ex:'Brown signs guide travelers to parks, recreational areas, historical sites, and other cultural points of interest.' },
+  { cat:'ROAD SIGNS', q:'What shape is used for school zone warning signs?', opts:['Octagon','Pentagon','Diamond','Circle'], ans:1, ex:'Pentagon-shaped signs are used for school crossing and school zone warnings — they have 5 sides.' },
+  { cat:'ROAD SIGNS', q:'A circular yellow sign indicates:', opts:['A warning','A school zone','A railroad crossing ahead','A yield situation'], ans:2, ex:'A circular sign is used specifically as an advance warning sign for railroad crossings.' },
+  { cat:'ROAD SIGNS', q:'A pennant-shaped sign posted on the right side of the road means:', opts:['Slow traffic ahead','No passing zone','One way traffic','Highway ends'], ans:1, ex:'The pennant shape (like a flag pointing right) is used ONLY for the No Passing Zone sign.' },
+
+  // DUI / ALCOHOL
+  { cat:'DUI & ALCOHOL', q:'What is the legal Blood Alcohol Content (BAC) limit for drivers 21 and older in Kansas?', opts:['0.04%','0.06%','0.08%','0.10%'], ans:2, ex:'Kansas law sets the legal BAC limit at 0.08% for drivers 21 and older. Driving at or above this level is illegal.' },
+  { cat:'DUI & ALCOHOL', q:'What is the BAC limit for commercial vehicle drivers in Kansas?', opts:['0.02%','0.04%','0.06%','0.08%'], ans:1, ex:'Commercial Driver\'s License (CDL) holders are held to a stricter 0.04% BAC limit while operating commercial vehicles.' },
+  { cat:'DUI & ALCOHOL', q:'What happens if you refuse a BAC test in Kansas?', opts:['Nothing, it\'s your right','$500 fine only','Automatic 1-year license suspension','30-day suspension'], ans:2, ex:'Kansas is an implied consent state. Refusing a BAC test results in an automatic 1-year license suspension.' },
+  { cat:'DUI & ALCOHOL', q:'What is the BAC limit for drivers under 21 in Kansas?', opts:['0.00%','0.02%','0.04%','0.08%'], ans:1, ex:'Kansas has a zero tolerance policy for underage drinking and driving. Any BAC at or above 0.02% is illegal for those under 21.' },
+
+  // FOLLOWING DISTANCE / PASSING
+  { cat:'PASSING & DISTANCE', q:'What is the minimum following distance in normal conditions?', opts:['1 second','2 seconds','3 seconds','4 seconds'], ans:1, ex:'The 2-second rule is the minimum safe following distance. Count 2 seconds from when the car ahead passes a fixed point.' },
+  { cat:'PASSING & DISTANCE', q:'When must you signal before turning in a residential area?', opts:['50 feet','75 feet','100 feet','200 feet'], ans:2, ex:'You must signal at least 100 feet before turning in a residential area or city street.' },
+  { cat:'PASSING & DISTANCE', q:'When can you pass another vehicle on the right?', opts:['Never','When on a multi-lane road with open right lane','On any road if the car is going slowly','Whenever you want to'], ans:1, ex:'Passing on the right is permitted on multi-lane roads when the right lane is open, such as on a freeway or city street.' },
+  { cat:'PASSING & DISTANCE', q:'You may not pass within how many feet of an intersection?', opts:['50 feet','100 feet','200 feet','300 feet'], ans:1, ex:'Passing is prohibited within 100 feet of intersections, railroad crossings, bridges, or tunnels.' },
+  { cat:'PASSING & DISTANCE', q:'A solid yellow center line on your side means:', opts:['Passing is permitted','Passing is NOT permitted','Advisory passing zone','End of passing restriction'], ans:1, ex:'A solid yellow line on your side of the road means you may NOT pass. Only when the line is dashed on your side may you pass.' },
+
+  // PARKING
+  { cat:'PARKING RULES', q:'How far must you park from a fire hydrant?', opts:['10 feet','15 feet','20 feet','25 feet'], ans:1, ex:'You must park at least 15 feet from a fire hydrant so emergency vehicles can access it quickly.' },
+  { cat:'PARKING RULES', q:'Your car is parked uphill with a curb. Which way should your wheels be turned?', opts:['Into the curb','Away from the curb','Straight','Doesn\'t matter'], ans:1, ex:'When parked uphill with a curb, turn wheels AWAY from the curb. If brakes fail, the curb will stop the car.' },
+  { cat:'PARKING RULES', q:'Your car is parked downhill facing a curb. Which way do you turn your wheels?', opts:['Away from the curb','Straight','Into the curb','Toward traffic'], ans:2, ex:'When parked downhill with a curb, turn wheels INTO (toward) the curb. The curb will stop your car if brakes fail.' },
+
+  // SCHOOL BUS
+  { cat:'SCHOOL BUSES', q:'When must you stop for a school bus with flashing red lights on an undivided road?', opts:['Only if you are behind the bus','Only if you are going the same direction','In both directions','Only if children are visible'], ans:2, ex:'On undivided roads, ALL traffic in BOTH directions must stop for a school bus with flashing red lights.' },
+  { cat:'SCHOOL BUSES', q:'How far from a school bus must you stop?', opts:['10 feet','15 feet','20 feet','25 feet'], ans:2, ex:'You must stop at least 20 feet from a school bus. Do not proceed until the lights stop and the arm is retracted.' },
+  { cat:'SCHOOL BUSES', q:'A school bus has flashing red lights on a divided highway. What should traffic on the OPPOSITE side do?', opts:['Stop','Slow to 15 mph','Continue driving','Stop only if children are running'], ans:2, ex:'On a divided highway, only same-side traffic stops. Vehicles on the opposite side of a physical median may continue.' },
+
+  // SIGNALS
+  { cat:'TRAFFIC SIGNALS', q:'What does a flashing RED traffic light mean?', opts:['Slow down and proceed','Stop, yield, then proceed when clear','Stop and wait for it to turn green','Keep moving — malfunction'], ans:1, ex:'A flashing red light means treat it like a STOP sign: stop completely, yield, and proceed when it is safe.' },
+  { cat:'TRAFFIC SIGNALS', q:'What does a flashing YELLOW traffic light mean?', opts:['Stop immediately','Slow down and proceed with caution','Speed up to clear the intersection','Yield to the right'], ans:1, ex:'A flashing yellow light means slow down and proceed with caution. You do not need to stop but must be alert.' },
+  { cat:'TRAFFIC SIGNALS', q:'A traffic signal is not working. What should you do?', opts:['Whoever gets there first goes','Yield to traffic on the left','Treat it as a 4-way stop sign','The road with more lanes has priority'], ans:2, ex:'When a traffic signal is not working, treat the intersection as a 4-way stop — come to a complete stop and take turns.' },
+
+  // HEADLIGHTS
+  { cat:'HEADLIGHTS & LIGHTS', q:'At what distance must you dim your high beams for oncoming traffic?', opts:['200 feet','300 feet','400 feet','500 feet'], ans:3, ex:'You must dim your high beams when within 500 feet of an oncoming vehicle.' },
+  { cat:'HEADLIGHTS & LIGHTS', q:'At what distance must you dim your high beams when following another vehicle?', opts:['100 feet','200 feet','300 feet','500 feet'], ans:2, ex:'You must dim your high beams when following within 300 feet of another vehicle.' },
+
+  // SEAT BELTS
+  { cat:'SAFETY', q:'What type of restraint is required for children under 4 years old?', opts:['Standard seat belt','Booster seat','Child safety seat','No requirement if under 40 lbs'], ans:2, ex:'Kansas law requires children under 4 to be secured in a properly installed child safety seat.' },
+  { cat:'SAFETY', q:'The Kansas Move Over Law requires drivers to:', opts:['Stop for all emergency vehicles','Speed up to clear the zone quickly','Slow down and move over for stopped emergency vehicles','Honk to warn emergency workers'], ans:2, ex:'The Kansas Move Over Law requires drivers to slow down and move over at least one lane for stopped emergency and service vehicles when safe to do so.' },
+
+  // HARD MODE
+  { cat:'ADVANCED', q:'Which of the following is NOT a valid reason to use your horn?', opts:['To warn another driver of danger','To greet a friend on the sidewalk','To alert a driver who may not see you','To warn pedestrians'], ans:1, ex:'Using your horn to greet friends is improper use. Horns are safety devices and should be used only to warn others of danger.' },
+  { cat:'ADVANCED', q:'You see a funeral procession. What must you do?', opts:['Pass them immediately — they\'re slow','Yield and do not cut into the procession','Stop completely and wait','Flash your lights at them'], ans:1, ex:'You should yield to a funeral procession and not cut into it. However, emergency vehicles do take priority over processions.' },
+  { cat:'ADVANCED', q:'When are you required to use your headlights in Kansas?', opts:['Only at night','At night and when visibility is less than 1000 feet','At night, in rain, and from dusk to dawn','Only when visibility drops below 500 feet'], ans:2, ex:'In Kansas, headlights are required from dusk to dawn, and whenever weather conditions reduce visibility. They must also be on when windshield wipers are in use.' },
+  { cat:'ADVANCED', q:'What does a yellow curb mean?', opts:['Short-term parking only','Loading and unloading only','No stopping, standing, or parking','Parking for 30 minutes or less'], ans:2, ex:'A yellow curb means no stopping, standing, or parking at any time.' },
+  { cat:'ADVANCED', q:'What is the minimum age to apply for a Kansas driver\'s license?', opts:['14','15','16','17'], ans:2, ex:'In Kansas, you must be at least 16 years old to apply for a full driver\'s license. A restricted permit is available at 14.' },
+  { cat:'ADVANCED', q:'How many questions are on the Kansas DMV written test?', opts:['20','25','30','35'], ans:1, ex:'The Kansas DMV written test consists of 25 questions. You must answer at least 20 correctly (80%) to pass.' },
+  { cat:'ADVANCED', q:'What is the passing score for the Kansas DMV written test?', opts:['70%','75%','80%','85%'], ans:2, ex:'You must score at least 80% on the Kansas written test — that means 20 out of 25 questions correct.' },
+  { cat:'ADVANCED', q:'Which of these is true about the "implied consent" law in Kansas?', opts:['You can refuse BAC tests without penalty','Accepting a license means you consent to BAC testing','You only consent if you are over 21','Police need a warrant to require a BAC test'], ans:1, ex:'By getting a Kansas driver\'s license, you automatically agree to submit to BAC testing if suspected of DUI. Refusal results in automatic license suspension.' },
+];
+
+// ===================== STATE =====================
+let currentMode = 'all';
+let quizQuestions = [];
+let currentQ = 0;
+let correct = 0;
+let incorrect = 0;
+let answered = false;
+
+// ===================== NAVIGATION =====================
+function showSection(id, tab) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('active'));
+  if (tab) tab.classList.add('active');
+}
+
+// ===================== SIGNS =====================
+function renderSigns(category) {
+  const grid = document.getElementById('signsGrid');
+  const filtered = category === 'all' ? signs : signs.filter(s => s.cat === category);
+  grid.innerHTML = filtered.map(s => `
+    <div class="sign-card" onclick="showSign('${s.id}')">
+      <div class="sign-visual">${s.svg}</div>
+      <div class="sign-name">${s.name}</div>
+      <div class="sign-cat">${s.cat.toUpperCase()} · ${s.code}</div>
+    </div>
+  `).join('');
+}
+
+function filterSigns(cat, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderSigns(cat);
+}
+
+function showSign(id) {
+  const s = signs.find(x => x.id === id);
+  if (!s) return;
+  document.getElementById('modalSignSvg').innerHTML = s.svg;
+  document.getElementById('modalSignName').textContent = s.name;
+  document.getElementById('modalSignCode').textContent = `Code: ${s.code} · Category: ${s.cat.toUpperCase()}`;
+  document.getElementById('modalSignDesc').textContent = s.desc;
+  document.getElementById('signModal').classList.add('open');
+}
+
+function closeSignModal(e) {
+  if (!e || e.target === document.getElementById('signModal') || e.target.tagName === 'BUTTON') {
+    document.getElementById('signModal').classList.remove('open');
+  }
+}
+
+// ===================== QUIZ =====================
+function selectMode(mode, card) {
+  currentMode = mode;
+  document.querySelectorAll('.quiz-mode-card').forEach(c => c.classList.remove('selected'));
+  card.classList.add('selected');
+}
+
+function getQuestionsForMode(mode) {
+  let pool = [...allQuestions];
+  if (mode === 'signs') pool = allQuestions.filter(q => q.cat === 'ROAD SIGNS');
+  else if (mode === 'rules') pool = allQuestions.filter(q => !['ROAD SIGNS','ADVANCED'].includes(q.cat));
+  else if (mode === 'hard') pool = allQuestions.filter(q => q.cat === 'ADVANCED');
+  // Shuffle
+  pool = pool.sort(() => Math.random() - 0.5);
+  return pool.slice(0, Math.min(25, pool.length));
+}
+
+function startQuiz() {
+  quizQuestions = getQuestionsForMode(currentMode);
+  currentQ = 0; correct = 0; incorrect = 0; answered = false;
+  document.getElementById('quizSelector').style.display = 'none';
+  document.getElementById('quizArea').style.display = 'block';
+  document.getElementById('quizResult').style.display = 'none';
+  renderQuestion();
+}
+
+function renderQuestion() {
+  const q = quizQuestions[currentQ];
+  const total = quizQuestions.length;
+  document.getElementById('qProgress').textContent = `Question ${currentQ+1} / ${total}`;
+  document.getElementById('qScore').textContent = `✓ ${correct}   ✗ ${incorrect}`;
+  document.getElementById('progressFill').style.width = `${(currentQ/total)*100}%`;
+  document.getElementById('qCat').textContent = q.cat;
+  document.getElementById('qText').textContent = q.q;
+  document.getElementById('explanation').style.display = 'none';
+  document.getElementById('nextBtn').style.display = 'none';
+  answered = false;
+
+  // Sign display
+  const signDisplay = document.getElementById('qSignDisplay');
+  signDisplay.innerHTML = '';
+  if (q.signId) {
+    const s = signs.find(x => x.id === q.signId);
+    if (s) signDisplay.innerHTML = `<div style="width:100px;height:100px;">${s.svg}</div>`;
+  }
+
+  const answersDiv = document.getElementById('answersDiv');
+  answersDiv.innerHTML = q.opts.map((opt, i) => `
+    <button class="answer-btn" onclick="selectAnswer(${i})" id="ans${i}">
+      <span class="answer-letter">${['A','B','C','D'][i]}</span>
+      ${opt}
+    </button>
+  `).join('');
+}
+
+function selectAnswer(chosen) {
+  if (answered) return;
+  answered = true;
+  const q = quizQuestions[currentQ];
+
+  document.querySelectorAll('.answer-btn').forEach((btn, i) => {
+    btn.disabled = true;
+    if (i === q.ans) btn.classList.add('correct');
+    else if (i === chosen) btn.classList.add('wrong');
+  });
+
+  if (chosen === q.ans) correct++;
+  else incorrect++;
+
+  document.getElementById('explanation').textContent = '💡 ' + q.ex;
+  document.getElementById('explanation').style.display = 'block';
+  document.getElementById('nextBtn').style.display = 'block';
+  document.getElementById('nextBtn').textContent = currentQ + 1 >= quizQuestions.length ? 'SEE RESULTS →' : 'NEXT QUESTION →';
+  document.getElementById('qScore').textContent = `✓ ${correct}   ✗ ${incorrect}`;
+}
+
+function nextQuestion() {
+  currentQ++;
+  if (currentQ >= quizQuestions.length) {
+    showResults();
+  } else {
+    renderQuestion();
+  }
+}
+
+function showResults() {
+  document.getElementById('quizArea').style.display = 'none';
+  const result = document.getElementById('quizResult');
+  result.style.display = 'block';
+  const total = quizQuestions.length;
+  const pct = Math.round((correct / total) * 100);
+  document.getElementById('resultScore').textContent = `${correct}/${total}`;
+  document.getElementById('resultScore').style.color = pct >= 80 ? 'var(--green)' : pct >= 60 ? 'var(--accent)' : 'var(--red)';
+
+  if (pct >= 80) {
+    document.getElementById('resultEmoji').textContent = '🎉';
+    document.getElementById('resultLabel').textContent = `${pct}% — You PASSED! You\'re ready for the real test.`;
+    document.getElementById('resultMsg').textContent = 'Great job! Kansas requires 80% to pass. You\'re there!';
+  } else if (pct >= 60) {
+    document.getElementById('resultEmoji').textContent = '😅';
+    document.getElementById('resultLabel').textContent = `${pct}% — Getting closer! Study a bit more.`;
+    document.getElementById('resultMsg').textContent = 'Review the notes section and focus on areas you missed. You need 80% to pass.';
+  } else {
+    document.getElementById('resultEmoji').textContent = '📚';
+    document.getElementById('resultLabel').textContent = `${pct}% — Keep studying!`;
+    document.getElementById('resultMsg').textContent = 'Read the study notes carefully and try again. Focus on signs, speed limits, and right-of-way rules.';
+  }
+}
+
+function restartQuiz() {
+  document.getElementById('quizResult').style.display = 'none';
+  document.getElementById('quizSelector').style.display = 'block';
+}
+
+// ===================== CHEAT SHEET =====================
+function openCheat() { document.getElementById('cheatModal').classList.add('open'); }
+function closeCheat() { document.getElementById('cheatModal').classList.remove('open'); }
+document.getElementById('cheatModal').addEventListener('click', e => { if (e.target === document.getElementById('cheatModal')) closeCheat(); });
+
+// ===================== INIT =====================
+renderSigns('all');
+</script>
+</body>
+</html>
